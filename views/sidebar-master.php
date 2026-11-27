@@ -25,6 +25,10 @@
             <i class="fas fa-users"></i> Listado Staff
         </a>
 
+        <a href="index.php?action=nomina" class="menu-item-master <?php echo (($_GET['action'] ?? '') == 'nomina') ? 'active' : ''; ?>">
+            <i class="fas fa-money-check-alt"></i> Nómina
+        </a>
+
         <a href="index.php?action=dashboard" class="menu-item-master">
             <i class="fas fa-box-open"></i> Gestión Productos
         </a>

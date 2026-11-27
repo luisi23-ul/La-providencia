@@ -13,6 +13,7 @@ require_once 'controllers/MasterController.php';
 require_once __DIR__ . '/vendor/autoload.php';
 require_once 'controllers/ProveedorController.php';
 require_once 'controllers/CompraController.php';
+require_once 'controllers/NominaController.php';
 
 $db = Database::connect(); 
 
@@ -23,6 +24,7 @@ $reporteC = new ReporteController($db);
 $masterC  = new MasterController($db);
 $provC    = new ProveedorController($db);
 $compraC  = new CompraController($db);
+$nominaC  = new NominaController($db);
 $action   = $_GET['action'] ?? 'inicio';
 
 // -----------------------------------------------------------------------------
@@ -48,8 +50,11 @@ $acciones_admin = [
     'proveedores', 'guardar_proveedor', 'cambiar_estado_proveedor',
     'compras', 'nueva_compra', 'guardar_compra', 'detalle_compra', 'anular_compra',
     'lista_clientes', 'guardar_cliente', 'cliente_detalle', 'cambiarEstadoCliente',
-    'turnos_caja', 'cierres_caja', 'abrir_turno', 'iniciar_turno', 'cerrar_turno' , 'cerrar_sesion',
-    'logout'
+    'turnos_caja', 'cierres_caja', 'abrir_turno', 'iniciar_turno', 'cerrar_turno',
+    'nomina', 'nomina_guardar_concepto', 'nomina_registrar_actividad', 
+    'nomina_anular_actividad', 'nomina_pendientes_ajax', 
+    'nomina_procesar_liquidacion', 'nomina_recibo',
+    'cerrar_sesion', 'logout'
 ];
 
 // -----------------------------------------------------------------------------
@@ -58,6 +63,7 @@ $acciones_admin = [
 if ($action == 'registrar_cliente')       { $usuarioC->guardarCliente(); exit(); }
 if ($action == 'valider_login_registro')  { $usuarioC->ingresar(); exit(); }
 if ($action == 'validar_login')           { $usuarioC->validarLogin(); exit(); }
+if ($action == 'nomina_pendientes_ajax')  { $nominaC->pendientesAjax(); exit(); }
 
 if ($action == 'crear_pedido') { 
     while (ob_get_level()) { ob_end_clean(); }
@@ -324,7 +330,7 @@ switch ($action) {
     // Control de Turnos de Caja (Accesible para Master y Admin)
     case 'turnos_caja':
     case 'cierres_caja':
-      $masterC->listarCierresCaja();
+        $masterC->listarCierresCaja();
         break;
 
     case 'abrir_turno':
@@ -354,13 +360,21 @@ switch ($action) {
     case 'detalle_compra':           $compraC->detalle(); break;
     case 'anular_compra':            $compraC->anular(); break;
 
+    // Panel Admin: Nómina y Comisiones
+    case 'nomina':                      $nominaC->index(); break;
+    case 'nomina_guardar_concepto':     $nominaC->guardarConcepto(); break;
+    case 'nomina_registrar_actividad':  $nominaC->registrarActividad(); break;
+    case 'nomina_anular_actividad':     $nominaC->anularActividad(); break;
+    case 'nomina_procesar_liquidacion': $nominaC->procesarLiquidacion(); break;
+    case 'nomina_recibo':               $nominaC->recibo(); break;
+
     // Panel Admin: Clientes y Métodos de Pago
-    case 'metodos_pago':         $adminC->metodosPago(); break;
-    case 'guardar_metodo_pago':  $adminC->guardarMetodoPago(); break;
+    case 'metodos_pago':          $adminC->metodosPago(); break;
+    case 'guardar_metodo_pago':   $adminC->guardarMetodoPago(); break;
     case 'cambiar_estado_metodo': $adminC->cambiarEstadoMetodo(); break;
-    case 'lista_clientes':       $usuarioC->listarClientes(); break;
-    case 'cambiarEstadoCliente': $usuarioC->cambiarEstadoCliente(); break;
-    case 'cliente_detalle':      $usuarioC->detalleCliente(); break;
+    case 'lista_clientes':        $usuarioC->listarClientes(); break;
+    case 'cambiarEstadoCliente':  $usuarioC->cambiarEstadoCliente(); break;
+    case 'cliente_detalle':       $usuarioC->detalleCliente(); break;
 
     // Reportes de Exportación
     case 'exportar_excel':

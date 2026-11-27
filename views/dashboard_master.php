@@ -53,6 +53,7 @@ $listaRoles = $nombresRoles ? implode(', ', $nombresRoles) . ' y ' . $ultimoRol 
       <nav class="mi-accesos" aria-labelledby="mi-acc">
         <a href="index.php?action=gestionar_admins"><span class="mi-acc-ic"><svg class="i"><use href="#i-usuarios"/></svg></span><span><b>Administradores</b><small>Crear cuentas, cambiar roles, desactivar</small></span></a>
         <a href="index.php?action=roles_permisos"><span class="mi-acc-ic"><svg class="i"><use href="#i-escudo"/></svg></span><span><b>Roles y permisos</b><small>Qué puede hacer cada rol</small></span></a>
+        <a href="index.php?action=nomina"><span class="mi-acc-ic"><svg class="i"><use href="#i-dolar"/></svg></span><span><b>Nómina</b><small>Control de labores, comisiones y liquidaciones</small></span></a>
         <a href="index.php?action=configuracion_sistema"><span class="mi-acc-ic"><svg class="i"><use href="#i-ajuste"/></svg></span><span><b>Configuración</b><small>Datos de la tienda, tasa, WhatsApp y página web</small></span></a>
       </nav>
     </section>

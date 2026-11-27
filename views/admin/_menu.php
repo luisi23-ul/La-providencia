@@ -4,6 +4,7 @@ $grupos = $panelMaster ? [
     'Personal' => ['icono' => 'usuarios', 'items' => [
         ['gestionar_admins', 'Administradores', null, 'usuarios'],
         ['roles_permisos', 'Roles y permisos', null, 'escudo'],
+        ['nomina', 'Nómina', null, 'dolar'],
     ]],
     'Control' => ['icono' => 'escudo', 'items' => [
         ['auditoria', 'Auditoría', null, 'lista'],
